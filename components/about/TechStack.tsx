@@ -1,6 +1,6 @@
 import React from "react";
-import styles from "../../styles/About.module.scss";
-import { useRecoilValue } from "recoil";
+import styles from "../../styles/About.module.css";
+import { useAtomValue } from "jotai";
 import { clientWindowViewState } from "../../pages";
 import { SectionScrollPosition } from "../../lib/utils";
 import { TechIcon } from "./TechIcon";
@@ -8,7 +8,7 @@ import { TechIcon } from "./TechIcon";
 export const TechStack = () => {
   const techStackRef = React.useRef<HTMLDivElement>(null);
   const innerRef = React.useRef<HTMLDivElement>(null);
-  const clientWindowScrollY = useRecoilValue(clientWindowViewState);
+  const clientWindowScrollY = useAtomValue(clientWindowViewState);
 
   React.useEffect(() => {
     if (techStackRef.current && innerRef.current) {

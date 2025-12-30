@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
+import { atom, useAtom, useAtomValue } from "jotai";
 import { clientWindowViewState } from "../state/atoms";
 
 type sizeType =
@@ -44,11 +44,7 @@ type Props = {
   children: JSX.Element;
 };
 
-export const inViewAtom = atom({
-  key: "inView",
-  default: "about",
-  dangerouslyAllowMutability: true,
-});
+export const inViewAtom = atom("about");
 
 export const ScrollPosition = ({
   scrollEntryPoint,
@@ -56,8 +52,8 @@ export const ScrollPosition = ({
   name,
   children,
 }: Props) => {
-  const clientWindowView = useRecoilValue(clientWindowViewState);
-  const setInView = useSetRecoilState(inViewAtom);
+  const clientWindowView = useAtomValue(clientWindowViewState);
+  const [, setInView] = useAtom(inViewAtom);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

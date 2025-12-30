@@ -2,7 +2,7 @@ import { TechStack } from "./TechStack";
 import { BoxAnimation, SmallBoxAnimation } from "./BoxAnimation";
 import Info from "./Info";
 import { FaArrowDownLong } from "react-icons/fa6";
-import styles from "../../styles/About.module.scss";
+import styles from "../../styles/About.module.css";
 
 const About = () => {
   return (

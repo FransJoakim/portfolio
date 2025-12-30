@@ -1,4 +1,4 @@
-import styles from "../../styles/About.module.scss";
+import styles from "../../styles/About.module.css";
 
 export const BoxAnimation = () => {
   return (

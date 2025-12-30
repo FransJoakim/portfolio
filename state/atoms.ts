@@ -1,6 +1,3 @@
-import { atom } from "recoil";
+import { atom } from "jotai";
 
-export const clientWindowViewState = atom({
-  key: "clientWindowView",
-  default: 0,
-});
+export const clientWindowViewState = atom(0);

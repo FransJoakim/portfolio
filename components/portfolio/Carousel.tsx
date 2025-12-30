@@ -4,7 +4,6 @@ import { CarouselCard } from "./CarouselCard";
 import portfolioProjects from "../../data.json" assert { type: "json" };
 
 export const Carousel = () => {
-  // Get projects from Recoil
   const numCards = portfolioProjects.length;
   // Use local state for active card
   const [activeSlide, setActiveSlide] = useState(0);

@@ -1,5 +1,5 @@
-import styles from "../../styles/Contact.module.scss";
-import { sendMail } from "../../lib/utils";
+import styles from "../../styles/Contact.module.css";
+// import { sendMail } from "../../lib/utils";
 import { useState } from "react";
 
 const Contact = () => {
@@ -18,7 +18,7 @@ const Contact = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
     if (!validInput) return;
-    sendMail(email, message);
+    // sendMail(email, message);
     setHasSubmitted(true);
     setConfirmedEmail(email);
     setMessage("");

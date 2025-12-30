@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useAtom, useAtomValue } from "jotai";
 import { clientWindowViewState } from "../../state/atoms";
 import About from "./About";
 import { inViewAtom, SectionScrollPosition } from "../../lib/utils";
 
 export default function Main() {
-  const clientWindowView = useRecoilValue(clientWindowViewState);
+  const clientWindowView = useAtomValue(clientWindowViewState);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const setInView = useSetRecoilState(inViewAtom);
+  const [, setInView] = useAtom(inViewAtom);
 
   const scrollEntryPoint = SectionScrollPosition.AboutEntry;
   const scrollExitPoint = SectionScrollPosition.AboutExit;

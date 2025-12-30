@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 import ReactDOM from "react-dom";
-import styles from "../../styles/About.module.scss";
+import styles from "../../styles/About.module.css";
 
 interface TechIconProps {
   name: string;

@@ -1,0 +1,75 @@
+#page {
+  height: 150vh;
+}
+
+#page .header {
+  left: 12px;
+  position: fixed;
+}
+
+#page .header .scrollSpyContainer {
+  display: flex;
+  margin-left: 2rem;
+}
+
+#page .header .scrollSpyContainer .spyItemClass {
+  padding: 4px;
+  font-size: 1.1rem;
+}
+
+#page .header .scrollSpyContainer .spyItemClass:hover {
+  cursor: pointer;
+}
+
+#page .header .scrollSpyContainer .active {
+  font-weight: bold;
+  color: black;
+}
+
+#page .header .scrollSpyContainer .notActive {
+  animation: color-change 15s infinite;
+}
+
+@keyframes color-change {
+  0% {
+    color: rgb(47, 46, 46);
+  }
+  50% {
+    color: black;
+    font-weight: 400;
+  }
+  100% {
+    color: rgb(47, 46, 46);
+  }
+}
+
+@media (max-width: 800px) {
+  #page .header {
+    padding: 30.95px 8.86333rem 1rem 0px;
+  }
+
+  #page .header p {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 550px) {
+  #page .header {
+    padding: 30.95px 0 1rem 0px;
+  }
+
+  #page .header p {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 500px) {
+  #page .header p {
+    font-size: 2.2rem;
+  }
+}
+
+#page #about .fontChange {
+  animation: color-change 15s infinite;
+  font-weight: 300;
+}

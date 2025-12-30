@@ -1,12 +1,12 @@
-import "../styles/globals.scss";
+import "../styles/globals.css";
 import type { AppProps } from "next/app";
-import { RecoilRoot } from "recoil";
+import { Provider } from "jotai";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <RecoilRoot>
+    <Provider>
       <Component {...pageProps} />
-    </RecoilRoot>
+    </Provider>
   );
 }
 

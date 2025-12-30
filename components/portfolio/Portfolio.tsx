@@ -1,10 +1,10 @@
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { clientWindowViewState } from "../../state/atoms";
 import { Carousel } from "./Carousel";
-import styles from "../../styles/Portfolio.module.scss";
+import styles from "../../styles/Portfolio.module.css";
 
 const Portfolio = () => {
-  const clientWindowView = useRecoilValue(clientWindowViewState);
+  const clientWindowView = useAtomValue(clientWindowViewState);
   const inView = clientWindowView > 500;
 
   return (

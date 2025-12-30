@@ -1,0 +1,373 @@
+#about .fontChange {
+  animation: color-change 15s infinite;
+  font-weight: 300;
+}
+
+#about .stackIcon {
+  filter: saturate(90%);
+  position: relative;
+}
+
+#about .stackIcon:hover {
+  filter: saturate(102%);
+  transform: scale(1.2);
+}
+
+.altText {
+  background-color: #353535;
+  color: #fff;
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.altText::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  border-width: 8px;
+  border-style: solid;
+  border-color: #353535 transparent transparent transparent;
+  margin: 0;
+}
+
+.BoxAnimation_container {
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vh;
+  position: fixed;
+  left: 33%;
+  top: 75%;
+}
+
+.BoxAnimation_container .row {
+  position: relative;
+  float: left;
+  width: 100%;
+  clear: both;
+}
+
+.BoxAnimation_container .row .loader {
+  position: relative;
+  display: inline-block;
+  height: 16vh;
+  width: 16vh;
+  float: left;
+}
+
+.BoxAnimation_container .row .loader .lines {
+  bottom: 0;
+  right: 0;
+  left: 0;
+  top: 0;
+  position: absolute;
+}
+
+.BoxAnimation_container .row .loader .lines span {
+  animation: shift-background 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+  background-color: white;
+  position: absolute;
+  width: 3.2vh;
+  height: 3px;
+}
+
+.BoxAnimation_container .row .loader .lines span::before {
+  background-color: inherit;
+  height: 3.2vh;
+  position: absolute;
+  content: "";
+  width: 3px;
+}
+
+.BoxAnimation_container .row .loader .lines span:nth-child(1),
+.BoxAnimation_container .row .loader .lines span:nth-child(4),
+.BoxAnimation_container .row .loader .lines span:nth-child(1)::before,
+.BoxAnimation_container .row .loader .lines span:nth-child(4)::before {
+  left: 0;
+}
+
+.BoxAnimation_container .row .loader .lines span:nth-child(2),
+.BoxAnimation_container .row .loader .lines span:nth-child(3),
+.BoxAnimation_container .row .loader .lines span:nth-child(2)::before,
+.BoxAnimation_container .row .loader .lines span:nth-child(3)::before {
+  right: 0;
+}
+
+.BoxAnimation_container .row .loader .lines span:nth-child(1),
+.BoxAnimation_container .row .loader .lines span:nth-child(2),
+.BoxAnimation_container .row .loader .lines span:nth-child(1)::before,
+.BoxAnimation_container .row .loader .lines span:nth-child(2)::before {
+  top: 0;
+}
+
+.BoxAnimation_container .row .loader .lines span:nth-child(3),
+.BoxAnimation_container .row .loader .lines span:nth-child(4),
+.BoxAnimation_container .row .loader .lines span:nth-child(3)::before,
+.BoxAnimation_container .row .loader .lines span:nth-child(4)::before {
+  bottom: 0;
+}
+
+.BoxAnimation_container
+  .row:nth-child(even)
+  > .loader:nth-child(even)
+  > .lines {
+  animation: rotate-right 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.BoxAnimation_container .row:nth-child(even) > .loader:nth-child(odd) > .lines {
+  animation: rotate-left 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.BoxAnimation_container .row:nth-child(odd) > .loader:nth-child(even) > .lines {
+  animation: rotate-left 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.BoxAnimation_container .row:nth-child(odd) > .loader:nth-child(odd) > .lines {
+  animation: rotate-right 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+@media (max-width: 1350px) {
+  .BoxAnimation_container {
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 1250px) {
+  .BoxAnimation_container {
+    margin-left: 2rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .BoxAnimation_container {
+    margin-left: 3rem;
+  }
+}
+
+@media (max-width: 1150px) {
+  .BoxAnimation_container {
+    margin-left: 4rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .BoxAnimation_container {
+    display: none;
+  }
+}
+
+@keyframes rotate-right {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(135deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+}
+
+@keyframes rotate-left {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(-135deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-180deg);
+  }
+}
+
+@keyframes shift-background {
+  0%,
+  100% {
+    background-color: #f4f3f3;
+  }
+  25% {
+    background-color: #dfdfdf;
+  }
+  50% {
+    background-color: #dfdfdf;
+  }
+  75% {
+    background-color: #b1bed5;
+  }
+}
+
+@media (max-width: 1100px) {
+  #smallBoxAnimation {
+    visibility: visible;
+    display: block;
+    top: calc(66rem - calc(60vw / 1.2));
+    left: 99vw;
+  }
+}
+
+@media (max-width: 775px) {
+  #smallBoxAnimation {
+    visibility: hidden;
+  }
+}
+
+.SmallBoxAnimation_container {
+  transform: translate(-50%, -50%);
+  height: 45rem;
+  width: 45rem;
+  position: fixed;
+  left: 33%;
+  top: 75%;
+}
+
+.SmallBoxAnimation_container .row {
+  position: relative;
+  float: left;
+  width: 100%;
+  clear: both;
+}
+
+.SmallBoxAnimation_container .row .loader {
+  position: relative;
+  display: inline-block;
+  height: 9rem;
+  width: 9rem;
+  float: left;
+}
+
+.SmallBoxAnimation_container .row .loader .lines {
+  bottom: 0;
+  right: 0;
+  left: 0;
+  top: 0;
+  position: absolute;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span {
+  animation: shift-background 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+  background-color: white;
+  position: absolute;
+  width: 1.8rem;
+  height: 3px;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span::before {
+  background-color: inherit;
+  height: 1.8rem;
+  position: absolute;
+  content: "";
+  width: 3px;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(1),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(4),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(1)::before,
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(4)::before {
+  left: 0;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(2),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(3),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(2)::before,
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(3)::before {
+  right: 0;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(1),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(2),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(1)::before,
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(2)::before {
+  top: 0;
+}
+
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(3),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(4),
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(3)::before,
+.SmallBoxAnimation_container .row .loader .lines span:nth-child(4)::before {
+  bottom: 0;
+}
+
+.SmallBoxAnimation_container
+  .row:nth-child(even)
+  > .loader:nth-child(even)
+  > .lines {
+  animation: rotate-right 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.SmallBoxAnimation_container
+  .row:nth-child(even)
+  > .loader:nth-child(odd)
+  > .lines {
+  animation: rotate-left 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.SmallBoxAnimation_container
+  .row:nth-child(odd)
+  > .loader:nth-child(even)
+  > .lines {
+  animation: rotate-left 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+.SmallBoxAnimation_container
+  .row:nth-child(odd)
+  > .loader:nth-child(odd)
+  > .lines {
+  animation: rotate-right 25s infinite cubic-bezier(1, 0.5, 0.25, 0.5);
+}
+
+@keyframes jump {
+  0% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-10px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.jumpAnimation {
+  animation: jump 3s infinite;
+}
+
+.fadeScrollMask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  position: relative;
+}

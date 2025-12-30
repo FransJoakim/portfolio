@@ -1,26 +1,23 @@
 "use client";
 import { useEffect } from "react";
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
+import { atom, useAtom, useAtomValue } from "jotai";
 import type { NextPage } from "next";
 import { Header } from "../components/header/Header";
 import About from "../components/about";
 import Portfolio from "../components/portfolio/Portfolio";
 import Contact from "../components/contact/Contact";
-import styles from "../styles/Home.module.scss";
+import styles from "../styles/Home.module.css";
 import {
   inViewAtom,
   ScrollPosition,
   SectionScrollPosition,
 } from "../lib/utils";
 
-export const clientWindowViewState = atom({
-  key: "clientWindowView",
-  default: 0,
-});
+export const clientWindowViewState = atom(0);
 
 const Home: NextPage = () => {
-  const setClientWindowView = useSetRecoilState(clientWindowViewState);
-  const inView = useRecoilValue(inViewAtom); // Get the current section in view
+  const [, setClientWindowView] = useAtom(clientWindowViewState);
+  const inView = useAtomValue(inViewAtom); // Get the current section in view
 
   const adjustScrollToSection = () => {
     let targetScrollPosition = 0; // Default to the top of the page

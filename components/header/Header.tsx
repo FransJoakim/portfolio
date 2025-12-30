@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { inViewAtom } from "../../lib/utils";
-import styles from "../../styles/Home.module.scss";
+import styles from "../../styles/Home.module.css";
 import { clientWindowViewState } from "../../state/atoms";
 
 export const Header = () => {
-  const clientWindowView = useRecoilValue(clientWindowViewState);
-  const inView = useRecoilValue(inViewAtom);
+  const clientWindowView = useAtomValue(clientWindowViewState);
+  const inView = useAtomValue(inViewAtom);
 
   const [backgroundTransparacy, setBackgroundTransparacy] = useState(0);
   const [padding, setPadding] = useState(60);
